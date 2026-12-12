@@ -182,11 +182,11 @@ canvas{display:block;width:100%;height:auto}
 .nav button .i svg,.tile .ic svg{display:block;margin:0 auto}
 
 /* ============ LANDSCAPE FIRST (844x390 أساس) ============ */
-@media (orientation: landscape) and (max-height: 560px){
-  #app{max-width:100%;min-height:100vh}
+@media (orientation: landscape){
+  #app{max-width:1100px;min-height:100vh}
   .hdr{position:sticky;top:0;padding:calc(var(--safe-t) + 6px) 12px 6px;gap:8px}
   .hdr .crest{width:30px;height:30px;border-radius:9px;font-size:13px}
-  .hdr .who b{font-size:13px}.hdr .who span{font-size:10px}
+  .hdr .who b{font-size:13px}.hdr .who span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hdr .meta b{font-size:12px}
   .main{padding:0 12px calc(var(--nav) + var(--safe-b) + 10px)}
   .sec{margin:10px 0 0}
