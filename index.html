@@ -41,7 +41,7 @@ h1,h2,h3,h4,p{margin:0}
 .hdr .meta span{display:block;font-size:11px;color:var(--muted)}
 
 /* ---------- layout ---------- */
-.main{padding:0 14px calc(var(--nav) + var(--safe-b) + 24px)}
+.main{padding:0 14px calc(var(--nav) + var(--safe-b) + 28px)}
 .sec{margin:16px 0 0}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
 .sec-h h2{font-size:14px;font-weight:700;letter-spacing:.2px}
@@ -183,7 +183,7 @@ canvas{display:block;width:100%;height:auto}
 
 /* ============ LANDSCAPE FIRST (844x390 أساس) ============ */
 @media (orientation: landscape){
-  #app{max-width:1100px;min-height:100vh}
+  #app{max-width:1100px;min-height:100vh;overflow-x:hidden}
   .hdr{position:sticky;top:0;padding:calc(var(--safe-t) + 6px) 12px 6px;gap:8px}
   .hdr .crest{width:30px;height:30px;border-radius:9px;font-size:13px}
   .hdr .who b{font-size:13px}.hdr .who span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -221,6 +221,48 @@ canvas{display:block;width:100%;height:auto}
 .hcard b{display:block;font-size:12px}
 .hcard .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .hcard .s{font-size:11px;color:var(--gold)}
+
+/* ---------- كثافة الشاشة في الوضع الأفقي (ستايل فيفا) ---------- */
+@media (orientation: landscape){
+  body{font-size:13.5px}
+  .main{padding:0 10px calc(56px + var(--safe-b) + 14px)}
+  .hdr{padding:calc(var(--safe-t) + 4px) 10px 4px}
+  .hdr .crest{width:26px;height:26px;border-radius:8px;font-size:11px}
+  .hdr .who b{font-size:12px}.hdr .who span{font-size:9.5px}
+  .hdr .meta b{font-size:11.5px}.hdr .meta span{font-size:9.5px}
+  .sec{margin:7px 0 0}
+  .sec-h h2{font-size:12px}
+  .card{padding:8px 9px;border-radius:10px}
+  .tile{min-height:52px;padding:7px 8px;border-radius:10px}
+  .tile b{font-size:11px}.tile span{font-size:9px}
+  .tile .ic svg{width:16px;height:16px}
+  .bignum{font-size:17px}
+  .lbl{font-size:9.5px}
+  .item{padding:5px 8px}
+  .item .t b{font-size:11.5px}.item .t span{font-size:9px}
+  .ovr{min-width:26px;height:26px;font-size:12px;border-radius:8px}
+  .pos{font-size:8.5px;min-width:20px}
+  .chip{font-size:9px;padding:1px 5px}
+  .tabs button{padding:5px 9px;font-size:11px}
+  .nav{padding:1px 6px calc(1px + var(--safe-b));--nav:42px}
+  .nav button .i svg{width:14px;height:14px}
+  .nav button{font-size:8px}
+  .nav button{font-size:8.5px;padding:2px}
+  .nav button .i svg{width:15px;height:15px}
+  .hcard{min-width:112px;padding:7px 8px}
+  .hcard .v{font-size:17px}.hcard b{font-size:10px}
+  .btn{padding:8px 10px;font-size:12px;border-radius:9px}
+  .btn.sm{padding:5px 8px;font-size:10.5px}
+  .toast{top:6px;bottom:auto;font-size:11px;padding:6px 10px}
+  .nextfx{display:flex;align-items:center;gap:10px}
+  .nextfx .row{flex:1;margin:0 !important}
+  .nextfx .btn{width:auto;padding:8px 14px;white-space:nowrap}
+  .nextfx .lbl{display:none}
+  .pitchwrap{height:210px !important}
+  .commentary{max-height:120px}
+  .score .n{font-size:22px}
+  .sheet .inner{max-height:96vh;padding:10px 12px calc(8px + var(--safe-b))}
+}
 
 </style>
 </head>
