@@ -2188,6 +2188,21 @@ function advanceWeekAuto(st){
   return {done:false, week:w.week, results:played};
 }
 
+
+/* ---------- الحفظ الخاص بالنسخة الجديدة ----------
+   v1 كان بيحفظ بإصدار 3؛ مسيرتنا إصدارها 2، فلازم قارئ حفظ خاص بها
+   وإلا كل تحميل كان بيرجع null. */
+function loadGame(){
+  try{
+    const raw = _storeGet(SAVE_KEY) || _storeGet(SAVE_KEY2);
+    if(!raw) return null;
+    const st = JSON.parse(raw);
+    if(!st || st.v !== 2) return null;
+    st.players = st.players || {};
+    return st;
+  }catch(e){ return null; }
+}
+
 ;
 /* =====================================================================
    FMV2 — نهاية الموسم، التطور، الانتقال بين الدرجات، الإحصاءات
@@ -3620,4 +3635,7 @@ act('answerPress', function(i){
 render();
 </script>
 </body>
-</html>
+    </html>
+<script>
+loadGame = function(){ try { var raw = _storeGet(SAVE_KEY) || _storeGet(SAVE_KEY2); if(!raw) return null; var st = JSON.parse(raw); if(!st || st.v !== 2) return null; st.players = st.players || {}; return st; } catch(e){ return null; } };
+</script>
